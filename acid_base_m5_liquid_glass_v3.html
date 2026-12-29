@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="สรุปเคมี ม.5 เรื่องกรด–เบส พร้อมแผนผังความคิด สูตร ตัวอย่าง และแบบทบทวน"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>กรด–เบส | สรุปเคมี ม.5 — Liquid Glass v3</title>
+<style>
+:root{--navy:#17324d;--blue:#277da1;--teal:#43aa8b;--coral:#f28482;--gold:#f6bd60;--paper:#fffaf0;--ink:#263746;--muted:#617386;--line:#e6e2d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f7f8;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;line-height:1.72}
+header{background:linear-gradient(120deg,#17324d,#277da1);color:white;padding:42px 20px 34px}
+.hero{max-width:1120px;margin:auto}.eyebrow{letter-spacing:.12em;font-size:.8rem;color:#b9e6e3;font-weight:700}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;margin:8px 0}.hero p{max-width:760px;color:#e3f1f5;margin:12px 0 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{border:1px solid #ffffff66;border-radius:99px;padding:4px 12px;font-size:.85rem}
+.layout{position:relative;z-index:1;max-width:1200px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px}
+aside{align-self:start;position:sticky;top:14px;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;max-height:calc(100vh - 28px);overflow:auto}
+aside h2{font-size:1rem;margin:0 0 10px;color:var(--navy)}nav a{display:block;text-decoration:none;color:#40576a;padding:7px 10px;border-radius:9px;font-size:.91rem}nav a:hover{background:#eaf5f6;color:#14536c}
+main{min-width:0}.intro,.section,.mindmap,.formula,.note,.quiz{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #17324d08}
+h2{color:var(--navy);margin:0 0 12px;font-size:1.45rem}h3{color:#205b73;margin:18px 0 6px;font-size:1.08rem}p{margin:7px 0}.muted{color:var(--muted)}.tag{display:inline-block;background:#e7f4f1;color:#176b58;border-radius:99px;padding:2px 9px;font-size:.78rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:#f7fafb;border:1px solid #e5edf0;border-radius:13px;padding:13px}.tile strong{color:#174f68}
+ul,ol{padding-left:1.35rem;margin:6px 0}li{margin:3px 0}.formula{background:#fff8e9;border-color:#f2dfb7}.eq{font-family:ui-monospace,Consolas,monospace;background:#fff;border:1px solid #eadfca;border-radius:9px;padding:9px 12px;display:block;margin:8px 0;overflow-x:auto;color:#17324d;font-weight:650}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#edf5f6;color:#174f68}
+.mindmap{background:var(--paper);border:2px dashed #d9cda9}.mindmap .center{background:#17324d;color:white;text-align:center;border-radius:99px;padding:10px 16px;font-weight:800;margin:0 auto 14px;max-width:260px}.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.branch{border-radius:12px;padding:12px;background:white;border-left:5px solid var(--teal)}.branch:nth-child(2){border-color:var(--coral)}.branch:nth-child(3){border-color:var(--gold)}.branch:nth-child(4){border-color:var(--blue)}
+.note{border-left:5px solid var(--gold);background:#fffdf6}.warning{border-left-color:var(--coral);background:#fff7f6}
+.search{width:100%;padding:11px 13px;border:1px solid #cbd9df;border-radius:10px;font:inherit;margin:8px 0 12px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;background:#fff}summary{font-weight:700;color:#205b73;cursor:pointer}
+footer{position:relative;z-index:1;max-width:1120px;margin:10px auto 40px;padding:0 18px;color:var(--muted);font-size:.9rem}
+button{border:0;background:var(--blue);color:white;border-radius:9px;padding:9px 14px;font:inherit;cursor:pointer}button:hover{filter:brightness(.94)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none}.grid,.branches{grid-template-columns:1fr}}
+@media print{body{background:white}.layout{display:block}aside,.search,button{display:none}.section,.intro,.mindmap,.formula,.note{break-inside:avoid;box-shadow:none}}
+
+/* การตกแต่งเคลื่อนไหวแบบบางเบา */
+body{position:relative;isolation:isolate;background:linear-gradient(135deg,#f3f7f8 0%,#f7faf9 50%,#f3f7f8 100%);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.28}
+body:before{width:210px;height:210px;top:18%;right:-75px;background:radial-gradient(circle,#9bd8e5 0 18%,transparent 68%);animation:floatBubble 13s ease-in-out infinite}
+body:after{width:250px;height:250px;bottom:4%;left:-100px;background:radial-gradient(circle,#f6bdc0 0 16%,transparent 68%);animation:floatBubble 17s ease-in-out infinite reverse}
+@keyframes floatBubble{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-18px,-25px,0) scale(1.08)}}
+main section{animation:sectionEnter .48s ease both;scroll-margin-top:18px}
+main section.section-reveal{animation:sectionEnter .55s ease both}
+@keyframes sectionEnter{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section,.intro,.mindmap,.formula,.note,.quiz{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.section:hover,.intro:hover,.mindmap:hover,.formula:hover,.quiz:hover{transform:translateY(-2px);box-shadow:0 9px 24px #17324d12}
+nav a{transition:background .2s ease,color .2s ease,transform .2s ease}
+nav a:hover{transform:translateX(3px)}
+nav a.active{background:#e4f2f4;color:#14536c;font-weight:750;box-shadow:inset 3px 0 #43aa8b}
+header{position:relative;z-index:1;overflow:hidden}
+header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff30;border-radius:50%;right:7%;top:-130px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08;animation:slowOrbit 24s linear infinite}
+@keyframes slowOrbit{to{transform:rotate(360deg)}}
+.bubble-decoration{position:fixed;z-index:0;pointer-events:none;right:7%;top:48%;width:9px;height:9px;border-radius:50%;background:#74c6d5;opacity:.38;box-shadow:-34px 46px 0 3px #f28482,25px 88px 0 1px #f6bd60,-55px 130px 0 2px #43aa8b;animation:floatBubble 11s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media print{body:before,body:after,header:after,.bubble-decoration{display:none!important}}
+
+
+
+
+/* Version 3: visible theme control + resilient glass fallback */
+.hero-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero-hint{font-size:.82rem;color:#d7edf4}
+.theme-toggle{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid #ffffff66!important;border-radius:999px!important;padding:9px 16px!important;box-shadow:0 8px 22px #071d2b33!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.theme-toggle:hover{transform:translateY(-1px);background:rgba(255,255,255,.25)!important}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ aside,.intro,.section,.mindmap,.formula,.note,.quiz,.interactive-lab,.glass-panel{background:rgba(255,255,255,.96)!important}
+ body[data-theme="dark"] aside,body[data-theme="dark"] .intro,body[data-theme="dark"] .section,body[data-theme="dark"] .mindmap,body[data-theme="dark"] .formula,body[data-theme="dark"] .note,body[data-theme="dark"] .quiz,body[data-theme="dark"] .interactive-lab,body[data-theme="dark"] .glass-panel{background:#183448!important}
+}
+@media(max-width:650px){.hero-tools{margin-top:14px}.hero-hint{font-size:.75rem}}
+
+/* LIQUID GLASS + interactive pointer/touch layer */
+:root{--glass-white:rgba(255,255,255,.62);--glass-line:rgba(255,255,255,.78);--glass-shadow:0 18px 55px rgba(27,66,91,.12)}
+body{background:
+ radial-gradient(900px 600px at var(--pointer-x,78%) var(--pointer-y,12%),rgba(125,211,225,.22),transparent 60%),
+ radial-gradient(700px 520px at 8% 82%,rgba(242,132,130,.12),transparent 62%),
+ linear-gradient(135deg,#edf6f8 0%,#f8fbfc 48%,#eef5f8 100%);background-attachment:fixed}
+body:before,body:after{filter:blur(12px);opacity:.42}
+header{background:linear-gradient(125deg,rgba(19,48,75,.94),rgba(39,125,161,.82));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #ffffff55}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff13 42%,transparent 63%);transform:translateX(-100%);animation:glassSweep 10s ease-in-out infinite}
+@keyframes glassSweep{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+aside,.intro,.section,.mindmap,.formula,.note,.quiz,footer>div{
+ background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.48));
+ border:1px solid var(--glass-line);box-shadow:var(--glass-shadow),inset 0 1px 0 #ffffffd9;
+ backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+aside{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(239,249,251,.62))}
+.intro,.section,.mindmap,.formula,.note,.quiz{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .25s,border-color .25s}
+.intro:before,.section:before,.mindmap:before,.formula:before,.note:before,.quiz:before,aside:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(360px circle at var(--shine-x,50%) var(--shine-y,0%),rgba(255,255,255,.72),transparent 62%);
+ opacity:.0;transition:opacity .25s
+}
+.intro:hover:before,.section:hover:before,.mindmap:hover:before,.formula:hover:before,.note:hover:before,.quiz:hover:before{opacity:1}
+.tile,.branch,details,.eq{background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(27,66,91,.045);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tile,.branch,details,.chip,button,nav a{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.tile:hover,.branch:hover,details:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(27,66,91,.1)}
+nav a:hover{background:rgba(220,242,246,.76);box-shadow:0 5px 16px #17324d12}
+.chip{background:#ffffff17;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+button{box-shadow:0 7px 18px rgba(39,125,161,.22);position:relative;overflow:hidden}
+button:active{transform:scale(.97)}
+.search{background:rgba(255,255,255,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* pointer glow follows mouse or touch */
+.pointer-glow{position:fixed;z-index:5;left:0;top:0;width:260px;height:260px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(111,202,220,.17),rgba(111,202,220,.06) 35%,transparent 70%);
+ transform:translate(-50%,-50%);opacity:0;transition:opacity .25s;mix-blend-mode:multiply}
+.pointer-glow.visible{opacity:1}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:rgba(255,255,255,.55);animation:rippleOut .62s ease-out forwards}
+@keyframes rippleOut{to{transform:scale(1);opacity:0}}
+.pressable{ -webkit-tap-highlight-color:transparent; }
+@media(hover:none){.pointer-glow{display:none}.intro:active,.section:active,.mindmap:active,.formula:active,.note:active,.quiz:active{transform:scale(.992)}}
+@media(max-width:850px){aside,.intro,.section,.mindmap,.formula,.note,.quiz{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+@media(prefers-reduced-motion:reduce){.pointer-glow,header:before{display:none!important}.intro,.section,.mindmap,.formula,.note,.quiz{transform:none!important}}
+@media print{aside,.intro,.section,.mindmap,.formula,.note,.quiz{backdrop-filter:none!important;background:white!important}}
+
+
+/* ===== Liquid Glass Learning Lab v2 ===== */
+:root{--bg:#edf5f8;--surface:rgba(255,255,255,.64);--surface-strong:rgba(255,255,255,.82);--ink:#203849;--muted:#60788a;--edge:rgba(255,255,255,.78);--lab-shadow:0 18px 50px rgba(35,86,111,.10)}
+body{background:radial-gradient(ellipse at 8% 8%,#d9f2f4 0,transparent 34%),radial-gradient(ellipse at 92% 36%,#e5e2fa 0,transparent 32%),var(--bg);color:var(--ink);transition:background .35s,color .35s}
+body[data-theme="dark"]{--bg:#091722;--surface:rgba(22,43,58,.66);--surface-strong:rgba(25,49,66,.88);--ink:#e8f4fb;--muted:#a8bfce;--edge:rgba(184,226,244,.16);--line:rgba(194,226,240,.15);--lab-shadow:0 20px 55px rgba(0,0,0,.26);background:radial-gradient(ellipse at 8% 8%,#123b4b 0,transparent 38%),radial-gradient(ellipse at 92% 35%,#29284e 0,transparent 36%),#091722}
+body[data-theme="dark"] header{background:linear-gradient(120deg,#102b42,#155b70)}
+body[data-theme="dark"] aside,body[data-theme="dark"] .intro,body[data-theme="dark"] .section,body[data-theme="dark"] .mindmap,body[data-theme="dark"] .formula,body[data-theme="dark"] .note,body[data-theme="dark"] .quiz,body[data-theme="dark"] footer>div{background:var(--surface)!important;color:var(--ink);border-color:var(--edge)}
+body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] aside h2,body[data-theme="dark"] nav a{color:var(--ink)}
+body[data-theme="dark"] .tile,body[data-theme="dark"] .branch,body[data-theme="dark"] details,body[data-theme="dark"] .eq,body[data-theme="dark"] .search{background:rgba(255,255,255,.055);color:var(--ink);border-color:var(--edge)}
+body[data-theme="dark"] th{background:rgba(91,170,195,.18);color:#d8f2fa}
+body[data-theme="dark"] td{border-color:var(--line)}
+body[data-theme="dark"] footer,body[data-theme="dark"] .muted{color:var(--muted)}
+.tool-row{display:flex;justify-content:flex-end;margin:0 0 8px}
+.theme-toggle{background:var(--surface-strong);color:var(--ink);border:1px solid var(--edge);box-shadow:var(--lab-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:999px;padding:8px 14px}
+.interactive-lab{position:relative;overflow:hidden;margin:0 0 20px;padding:clamp(18px,3vw,28px);border:1px solid var(--edge);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(228,245,249,.42));box-shadow:var(--lab-shadow),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);color:var(--ink);scroll-margin-top:18px}
+body[data-theme="dark"] .interactive-lab{background:linear-gradient(145deg,rgba(28,57,75,.82),rgba(16,39,55,.64));box-shadow:var(--lab-shadow),inset 0 1px 0 rgba(255,255,255,.12)}
+.interactive-lab:after{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(420px circle at var(--shine-x,50%) var(--shine-y,0%),rgba(255,255,255,.42),transparent 65%);opacity:.8}
+.interactive-lab>*{position:relative;z-index:1}
+.lab-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.lab-kicker{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#2994a8}
+.lab-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:rgba(89,190,203,.15);color:#2994a8;font-size:1.2rem}
+.interactive-lab h2{margin-bottom:5px}
+.glass-panel{background:var(--surface);border:1px solid var(--edge);border-radius:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 28px rgba(27,75,99,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:17px}
+body[data-theme="dark"] .glass-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.12)}
+.ph-layout{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.4fr);gap:14px;margin-top:16px}
+.ph-readout{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:7px;min-height:245px}
+.ph-orb{width:124px;height:124px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-size:2.2rem;font-weight:800;text-shadow:0 2px 12px #0003;background:radial-gradient(circle at 30% 24%,#fff9,transparent 34%),linear-gradient(145deg,#69b9e6,#5796d5);box-shadow:inset 0 2px 12px #fff8,0 12px 30px #438bb655;transition:background .3s,transform .25s}
+.ph-orb small{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase}
+.ph-strip{width:100%;height:9px;border-radius:99px;background:linear-gradient(90deg,#ed4b45,#f29a45,#f3dc63,#65bd85,#50b9c9,#537bd4,#7956bb);margin-top:7px}
+.ph-controls label,.diss-controls label,.control-field label{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:#2994a8;cursor:pointer;touch-action:pan-y}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.ph-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.ph-facts div,.titration-readouts>div{display:flex;flex-direction:column;gap:4px;background:rgba(95,174,192,.09);padding:10px;border-radius:12px;min-width:0}
+.ph-facts span,.titration-readouts span{font-size:.75rem;color:var(--muted)}
+.ph-facts b{font-size:.83rem;overflow-wrap:anywhere}
+.lab-footnote{font-size:.8rem;color:var(--muted);margin-top:12px}
+.diss-controls,.titration-controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:14px 0}
+.diss-controls label{display:block;margin:0}
+select{font:inherit;color:var(--ink);background:var(--surface-strong);border:1px solid var(--edge);border-radius:11px;padding:9px 12px;max-width:100%}
+body[data-theme="dark"] select{color:var(--ink);background:#183448}
+.diss-controls button{white-space:nowrap}
+.particle-stage{min-height:210px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,rgba(98,191,204,.13),transparent 70%),var(--surface)}
+.particle-caption{font-weight:800;color:var(--muted);font-family:ui-monospace,monospace}
+.particle-field{position:relative;min-height:150px;margin-top:8px}
+.particle{position:absolute;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;color:white;font-size:.7rem;font-weight:800;box-shadow:inset 0 2px 5px #fff8,0 5px 12px #17324d30;animation:particleFloat 3.2s ease-in-out infinite alternate;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.particle.acid{background:linear-gradient(145deg,#f28b83,#d94c62)}
+.particle.base{background:linear-gradient(145deg,#68c8b0,#238b85)}
+.particle.neutral{background:linear-gradient(145deg,#7ba9d6,#4774a8)}
+@keyframes particleFloat{to{transform:translateY(-7px) rotate(8deg)}}
+.particle-legend{display:flex;gap:18px;font-size:.82rem;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.acid-dot{background:#e76a72}.base-dot{background:#35a994}
+.diss-summary{margin-top:12px}.diss-summary p{margin-bottom:0}
+.titration-controls{align-items:center}
+.control-field{flex:1;min-width:220px}
+.control-field label{margin-bottom:7px}
+.chart-panel{padding:12px}
+#titrationCanvas{display:block;width:100%;height:310px;touch-action:pan-y}
+.chart-legend{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);padding:6px}
+.legend-line,.legend-point{display:inline-block;width:20px;height:3px;background:#36a5b7;vertical-align:middle;margin-right:6px;border-radius:5px}
+.legend-point{width:9px;height:9px;border-radius:50%;background:#f28c65}
+.titration-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.titration-readouts b{font-size:1.05rem}
+.active-nav{background:rgba(80,174,191,.16)!important}
+@media(max-width:650px){.ph-layout{grid-template-columns:1fr}.ph-readout{min-height:210px}.ph-facts{grid-template-columns:1fr 1fr}.titration-readouts{grid-template-columns:1fr}.diss-controls{align-items:stretch;flex-direction:column}.diss-controls select,.diss-controls button{width:100%}.control-field{min-width:100%}.interactive-lab{border-radius:20px}.glass-panel{padding:14px}}
+@media(hover:hover) and (pointer:fine){.interactive-lab,.glass-panel{transition:transform .22s ease,box-shadow .22s ease}.interactive-lab:hover{box-shadow:0 24px 60px rgba(35,86,111,.16),inset 0 1px 0 #fff}.glass-panel:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.particle{animation:none!important}.interactive-lab,.glass-panel,.ph-orb{transition:none!important}}
+@media print{.interactive-lab{break-inside:avoid;backdrop-filter:none;background:white;color:#203849}.tool-row{display:none}}
+
+</style>
+</head>
+<body>
+<div class="bubble-decoration" aria-hidden="true"></div>
+<header><div class="hero"><div class="eyebrow">สรุปบทเรียนเคมี • ชั้นมัธยมศึกษาปีที่ 5</div><h1>กรด–เบส</h1><p>สรุปเคมี ม.5 แบบเว็บไซต์อ่านทบทวน ครอบคลุมแนวคิด สมการ การคำนวณ การทดลอง และการประยุกต์ใช้ เรียงจากพื้นฐานไปสู่เรื่องที่ซับซ้อน</p><div class="chips"><span class="chip">แผนผังความคิด</span><span class="chip">สูตรสำคัญ</span><span class="chip">ตัวอย่างการคำนวณ</span><span class="chip">ทบทวนก่อนสอบ</span></div>
+<div class="hero-tools"><button class="theme-toggle" id="themeToggle" type="button" aria-label="เปลี่ยนธีม">☾ <span>Dark mode</span></button><span class="hero-hint">ปรับธีมได้ทั้ง Light / Dark</span></div></div></header>
+<div class="layout">
+<aside><h2>สารบัญบทเรียน</h2><input class="search" id="search" placeholder="ค้นหาหัวข้อในหน้านี้…"><nav id="nav">
+<a href="#overview">ภาพรวมบทเรียน</a>
+<a href="#lab-ph">ทดลองปรับค่า pH</a>
+<a href="#lab-dissociation">จำลองการแตกตัว</a>
+<a href="#lab-titration">กราฟไทเทรต</a><a href="#properties">1. สมบัติกรด–เบส</a><a href="#theories">2. ทฤษฎีกรด–เบส</a><a href="#conjugate">3. คู่กรด–เบส</a><a href="#strength">4. กรดแก่–เบสแก่/อ่อน</a><a href="#weak">5. Ka, Kb และร้อยละแตกตัว</a><a href="#water">6. การแตกตัวของน้ำ</a><a href="#salt">7. กรด–เบสของเกลือ</a><a href="#ph">8. pH และ pOH</a><a href="#measure">9. การวัด pH</a><a href="#reaction">10. ปฏิกิริยากรด–เบส</a><a href="#titration">11. การไทเทรต</a><a href="#indicator">12. อินดิเคเตอร์</a><a href="#calculation-notes">สูตรคำนวณเพิ่มเติม</a><a href="#buffer">13. สารละลายบัฟเฟอร์</a><a href="#prepare">14. การเตรียมบัฟเฟอร์</a><a href="#apply">15. การประยุกต์ใช้</a><a href="#formula">ชีตสูตรรวม</a><a href="#check">เช็กความเข้าใจ</a><a href="#sources">แหล่งอ้างอิง</a></nav></aside>
+<main>
+<section class="intro" id="overview"><span class="tag">เริ่มเรียน</span><h2>ภาพรวม: กรด–เบสเรียนเรื่องอะไร?</h2><p>บทกรด–เบสศึกษาสารที่ให้หรือรับโปรตอน (H⁺) หรือคู่อิเล็กตรอน (electron pair) การแตกตัวในน้ำ สมดุลของไอออน การบอกความเป็นกรด–เบสด้วย pH ตลอดจนปฏิกิริยาการสะเทิน การไทเทรต และสารละลายที่ต้านการเปลี่ยนแปลง pH</p>
+<div class="mindmap"><div class="center">กรด–เบส</div><div class="branches"><div class="branch"><b>แนวคิด</b><br>สมบัติ • ทฤษฎี • คู่กรด–เบส</div><div class="branch"><b>สมดุล</b><br>การแตกตัว • Ka/Kb • Kw • เกลือ</div><div class="branch"><b>การวัด</b><br>pH/pOH • อินดิเคเตอร์ • เครื่องวัด pH</div><div class="branch"><b>การนำไปใช้</b><br>ปฏิกิริยา • ไทเทรต • บัฟเฟอร์</div></div></div></section>
+
+<section class="section" id="properties"><h2>1. สมบัติทั่วไปของกรดและเบส</h2><div class="grid"><div class="tile"><strong>กรด (Acid)</strong><ul><li>สารละลายมีสมบัติเป็นกรด</li><li>ทำให้ลิตมัสสีน้ำเงินเปลี่ยนเป็นสีแดง</li><li>สารละลายนำไฟฟ้าได้เมื่อมีไอออน</li><li>ทำปฏิกิริยากับเบสบางชนิดเกิดเกลือและน้ำ</li></ul></div><div class="tile"><strong>เบส (Base)</strong><ul><li>สารละลายมีสมบัติเป็นเบส</li><li>ทำให้ลิตมัสสีแดงเปลี่ยนเป็นสีน้ำเงิน</li><li>สารละลายนำไฟฟ้าได้เมื่อมีไอออน</li><li>ทำปฏิกิริยากับกรดเกิดเกลือและน้ำในปฏิกิริยาสะเทิน</li></ul></div></div><p><b>ข้อควรจำ:</b> ไม่ควรใช้การชิมหรือสัมผัสสารเพื่อทดสอบกรด–เบส ให้ใช้กระดาษ pH อินดิเคเตอร์ หรือเครื่องมือที่เหมาะสมแทน</p></section>
+
+<section class="section" id="theories"><h2>2. ทฤษฎีกรด–เบส 3 แนวคิด</h2><table><tr><th>ทฤษฎี</th><th>กรด</th><th>เบส</th><th>ตัวอย่าง</th></tr><tr><td>อาร์เรเนียส (Arrhenius)</td><td>เพิ่ม H⁺/H₃O⁺ ในน้ำ</td><td>เพิ่ม OH⁻ ในน้ำ</td><td>HCl, NaOH</td></tr><tr><td>เบรินสเตด–ลาวรี</td><td>ผู้ให้โปรตอน (H⁺)</td><td>ผู้รับโปรตอน (H⁺)</td><td>HCl + H₂O → H₃O⁺ + Cl⁻</td></tr><tr><td>ลิวอิส (Lewis)</td><td>ผู้รับคู่อิเล็กตรอน</td><td>ผู้ให้คู่อิเล็กตรอน</td><td>BF₃ เป็นกรด, NH₃ เป็นเบส</td></tr></table><div class="note"><b>จำให้แม่น:</b> ทฤษฎีอาร์เรเนียสเน้นสารละลายในน้ำ ส่วนเบรินสเตด–ลาวรีเน้นการถ่ายโอน H⁺ และลิวอิสเน้นการรับ–ให้คู่อิเล็กตรอน จึงครอบคลุมกรณีได้กว้างขึ้น</div></section>
+
+<section class="section" id="conjugate"><h2>3. คู่กรด–เบส (Conjugate acid–base pairs)</h2><p>เมื่อกรดให้ H⁺ จะกลายเป็นเบสคู่กรด และเมื่อเบสรับ H⁺ จะกลายเป็นกรดคู่เบส คู่กรด–เบสจะแตกต่างกันเพียง 1 โปรตอน</p><span class="eq">กรด ⇌ H⁺ + เบสคู่กรด</span><span class="eq">เบส + H⁺ ⇌ กรดคู่เบส</span><p>ตัวอย่าง: HCl + H₂O → H₃O⁺ + Cl⁻</p><ul><li>HCl / Cl⁻ เป็นคู่กรด–เบส</li><li>H₂O / H₃O⁺ เป็นคู่เบส–กรด</li></ul><p>สารบางชนิดรับหรือให้โปรตอนได้ เช่น H₂O เรียกว่าสารที่สามารถให้หรือรับโปรตอนได้ (amphiprotic)</p></section>
+
+<section class="section" id="strength"><h2>4. กรดแก่–กรดอ่อน และเบสแก่–เบสอ่อน</h2><div class="grid"><div class="tile"><strong>กรดแก่ / เบสแก่</strong><p>แตกตัวเป็นไอออนได้เกือบสมบูรณ์ในน้ำ จึงใช้ลูกศร → ในสมการการแตกตัว</p><p>ตัวอย่างกรดแก่ที่พบบ่อย: HCl, HBr, HI, HNO₃, HClO₄ และ H₂SO₄ (การแตกตัวขั้นแรก)</p><p>ตัวอย่างเบสแก่: NaOH, KOH และไฮดรอกไซด์ของโลหะหมู่ 2 บางชนิด เช่น Ba(OH)₂</p></div><div class="tile"><strong>กรดอ่อน / เบสอ่อน</strong><p>แตกตัวเพียงบางส่วน เกิดสมดุลระหว่างโมเลกุลกับไอออน จึงใช้ลูกศร ⇌</p><p>ตัวอย่างกรดอ่อน: CH₃COOH, HF, H₂CO₃</p><p>ตัวอย่างเบสอ่อน: NH₃</p></div></div><div class="note warning"><b>อย่าสับสน:</b> ความแรงของกรด/เบสหมายถึงความสามารถในการแตกตัว ไม่ใช่ความเข้มข้น สารละลายกรดอ่อนเข้มข้นอาจมีความเข้มข้นมากกว่าสารละลายกรดแก่เจือจางได้</div></section>
+
+<section class="section" id="weak"><h2>5. ค่าคงที่การแตกตัว Ka, Kb และร้อยละการแตกตัว</h2><p>กรดอ่อนทั่วไป HA ⇌ H⁺ + A⁻</p><span class="eq">Ka = [H⁺][A⁻] / [HA]</span><p>เบสอ่อนทั่วไป B + H₂O ⇌ BH⁺ + OH⁻</p><span class="eq">Kb = [BH⁺][OH⁻] / [B]</span><ul><li>Ka มาก → กรดแตกตัวมากกว่าเมื่อเปรียบเทียบภายใต้เงื่อนไขเดียวกัน</li><li>Kb มาก → เบสแตกตัวมากกว่าเมื่อเปรียบเทียบภายใต้เงื่อนไขเดียวกัน</li><li>ค่าคงที่สมดุลขึ้นกับอุณหภูมิ</li></ul><h3>ร้อยละการแตกตัว</h3><span class="eq">ร้อยละการแตกตัว = (ปริมาณที่แตกตัว / ปริมาณเริ่มต้น) × 100</span><p>สำหรับกรดอ่อนชนิด HA ที่มีความเข้มข้นเริ่มต้น C (mol/L) และแตกตัวน้อยมาก สามารถใช้สูตรประมาณต่อไปนี้ได้</p>
+<span class="eq">[H⁺] ≈ √(Ka × C)</span>
+<span class="eq">ร้อยละการแตกตัว ≈ √(Ka / C) × 100</span>
+<span class="eq">Ka ≈ [H⁺]² / C</span>
+<p class="muted">สูตรลัดนี้ใช้เมื่อกรดแตกตัวน้อยมาก (โดยทั่วไปตรวจสอบว่า x/C ไม่เกินประมาณ 5%) และเป็นกรดอ่อนโมโนโปรติก หากแตกตัวมากต้องแก้สมการสมดุลโดยไม่ประมาณ C − x ≈ C</p></section>
+
+<section class="section" id="water"><h2>6. การแตกตัวของน้ำและความสัมพันธ์ Ka, Kb, Kw</h2><p>น้ำแตกตัวได้เล็กน้อย: 2H₂O ⇌ H₃O⁺ + OH⁻</p><span class="eq">Kw = [H₃O⁺][OH⁻]</span><p>ที่ 25 °C: Kw = 1.0 × 10⁻¹⁴ และในน้ำบริสุทธิ์ [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol/L</p><span class="eq">สำหรับคู่กรด–เบสคู่กัน: Ka × Kb = Kw (ที่อุณหภูมิเดียวกัน)</span><p>ที่ 25 °C: pKw = pH + pOH = 14.00</p><div class="note">ค่าตัวเลข 14.00 ใช้สำหรับ 25 °C เท่านั้น เพราะ Kw เปลี่ยนตามอุณหภูมิ</div></section>
+
+<section class="section" id="salt"><h2>7. สมบัติกรด–เบสของเกลือ (Salt hydrolysis)</h2><p>เมื่อละลายเกลือ ไอออนบางชนิดอาจทำปฏิกิริยากับน้ำ ทำให้สารละลายเป็นกรดหรือเบส เรียกว่าปฏิกิริยาไฮโดรลิซิส (hydrolysis)</p><table><tr><th>ชนิดเกลือ</th><th>แนวโน้ม pH</th><th>ตัวอย่าง</th></tr><tr><td>กรดแก่ + เบสแก่</td><td>ใกล้ 7 (เป็นกลางที่ 25 °C โดยประมาณ)</td><td>NaCl</td></tr><tr><td>กรดแก่ + เบสอ่อน</td><td>น้อยกว่า 7</td><td>NH₄Cl</td></tr><tr><td>กรดอ่อน + เบสแก่</td><td>มากกว่า 7</td><td>CH₃COONa</td></tr><tr><td>กรดอ่อน + เบสอ่อน</td><td>ขึ้นกับค่า Ka และ Kb</td><td>NH₄CH₃COO</td></tr></table><p>ไอออนจากกรดแก่หรือเบสแก่โดยทั่วไปแทบไม่ไฮโดรลิซิส ส่วนไอออนคู่กรดของเบสอ่อนหรือคู่เบสของกรดอ่อนสามารถทำปฏิกิริยากับน้ำได้</p></section>
+
+<section class="section" id="ph"><h2>8. pH และ pOH ของสารละลาย</h2><p>pH ใช้บอกความเป็นกรด–เบสในรูปค่าลอการิทึม</p><span class="eq">pH = −log[H₃O⁺]    |    pOH = −log[OH⁻]</span><span class="eq">[H₃O⁺] = 10⁻ᵖᴴ    |    [OH⁻] = 10⁻ᵖᴼᴴ</span><table><tr><th>ที่ 25 °C</th><th>ความหมาย</th></tr><tr><td>pH &lt; 7</td><td>กรด</td></tr><tr><td>pH = 7</td><td>เป็นกลาง</td></tr><tr><td>pH &gt; 7</td><td>เบส</td></tr></table><p>ที่ 25 °C: pH + pOH = 14.00 โดยค่า pH ลดลง 1 หน่วย หมายถึง [H₃O⁺] เพิ่มขึ้น 10 เท่า</p><h3>ตัวอย่าง</h3><p>ถ้า [H₃O⁺] = 1.0 × 10⁻³ M → pH = 3.00</p><p>ถ้า [OH⁻] = 1.0 × 10⁻⁴ M → pOH = 4.00 และ pH = 10.00 ที่ 25 °C</p></section>
+
+<section class="section" id="measure"><h2>9. การวัด pH</h2><div class="grid"><div class="tile"><strong>อินดิเคเตอร์</strong><p>สารที่เปลี่ยนสีตามช่วง pH ใช้บอกช่วงความเป็นกรด–เบส เช่น กระดาษลิตมัส กระดาษยูนิเวอร์ซัลอินดิเคเตอร์</p></div><div class="tile"><strong>เครื่องวัด pH</strong><p>วัดค่า pH เป็นตัวเลข เหมาะกับการวัดที่ต้องการความละเอียด ต้องสอบเทียบด้วยสารละลายบัฟเฟอร์มาตรฐานและดูแลหัววัดตามคำแนะนำ</p></div></div><p>การเลือกวิธีวัดขึ้นกับความแม่นยำที่ต้องการ สี/ความขุ่นของตัวอย่าง และช่วง pH ที่คาดว่าจะพบ</p></section>
+
+<section class="section" id="reaction"><h2>10. ปฏิกิริยาเคมีระหว่างกรดและเบส</h2><p>ปฏิกิริยาระหว่างกรดกับเบสทำให้เกิดการถ่ายโอน H⁺ และในปฏิกิริยาสะเทินของกรดกับเบสในน้ำมักได้เกลือและน้ำ</p><span class="eq">กรด + เบส → เกลือ + น้ำ (กรณีการสะเทินที่เหมาะสม)</span><p>สมการไอออนสุทธิของกรดแก่กับเบสแก่:</p><span class="eq">H₃O⁺ + OH⁻ → 2H₂O</span><p>ตัวอย่าง: HCl + NaOH → NaCl + H₂O</p><h3>การคำนวณปริมาณสัมพันธ์</h3><p>ดุลสมการก่อน แล้วเทียบจำนวนโมลตามสัมประสิทธิ์ ไม่ควรใช้สูตร M₁V₁ = M₂V₂ โดยอัตโนมัติหากอัตราส่วนโมลไม่ใช่ 1:1</p></section>
+
+<section class="section" id="titration"><h2>11. การไทเทรตกรด–เบส</h2><p>เป็นวิธีหาความเข้มข้นของสารละลายที่ไม่ทราบค่า โดยทำปฏิกิริยากับสารละลายมาตรฐานที่ทราบความเข้มข้น</p><ol><li>ใช้ปิเปตตวงสารตัวอย่างใส่ขวดรูปชมพู่</li><li>เติมอินดิเคเตอร์ที่เหมาะสมเล็กน้อย</li><li>บรรจุสารละลายมาตรฐานในบิวเรต</li><li>หยดสารจากบิวเรตพร้อมเขย่าจนถึงจุดยุติ</li><li>บันทึกปริมาตรและคำนวณจากสมการที่ดุลแล้ว</li></ol><div class="note"><b>จุดสมมูล (equivalence point):</b> จำนวนโมลกรดและเบสทำปฏิกิริยากันพอดีตามอัตราส่วนในสมการ ส่วน <b>จุดยุติ (end point):</b> จุดที่สังเกตการเปลี่ยนสีของอินดิเคเตอร์ ทั้งสองจุดควรใกล้เคียงกัน แต่ไม่จำเป็นต้องตรงกันพอดี</div><span class="eq">สำหรับ HₐA + M(OH)ᵦ: a × n(กรด) = b × n(เบส)</span><p>เมื่อ n = MV: aMₐVₐ = bMᵦVᵦ (ใช้ได้เมื่อ a และ b แทนจำนวน H⁺/OH⁻ ที่ทำปฏิกิริยาต่อโมลตามสมการที่ดุล และใช้หน่วยปริมาตรเดียวกัน)</p><p>กราฟการไทเทรต (titration curve) แสดงค่า pH ที่เปลี่ยนไปตามปริมาตรสารละลายมาตรฐานที่เติม จุดสมมูลไม่ได้มี pH = 7 เสมอไป โดยขึ้นกับความแรงของกรดและเบส</p></section>
+
+<section class="section" id="calculation-notes"><h2>สูตรคำนวณเพิ่มเติมจากเอกสารประกอบ</h2>
+<h3>การคำนวณ pH และ pOH</h3>
+<span class="eq">pH = −log[H⁺]</span>
+<span class="eq">pOH = −log[OH⁻]</span>
+<span class="eq">pH + pOH = 14 (ที่ 25 °C)</span>
+<p>จำง่าย ๆ: ถ้าทราบ [H⁺] ให้คำนวณ pH แต่ถ้าทราบ [OH⁻] ให้คำนวณ pOH แล้วใช้ผลบวกเท่ากับ 14 เพื่อหาค่าอีกตัว</p>
+<h3>การไทเทรตและการหาความเข้มข้น</h3>
+<p>เติมสารละลายมาตรฐานจากบิวเรต (burette) ลงในสารละลายตัวอย่าง จนถึงจุดยุติ (end point) แล้วอ่านปริมาตรที่ใช้</p>
+<span class="eq">aCₐVₐ = bCᵦVᵦ</span>
+<p>a และ b คือจำนวน H⁺ ที่กรดให้ได้และ OH⁻ ที่เบสให้ได้ต่อหนึ่งหน่วยสูตรตามสมการที่ดุลแล้ว, C คือความเข้มข้น และ V คือปริมาตร ต้องใช้หน่วยปริมาตรเหมือนกันทั้งสองข้าง</p>
+<div class="note warning"><b>ระวัง:</b> ใช้ C₁V₁ = C₂V₂ ได้โดยตรงเฉพาะกรณีอัตราส่วนทำปฏิกิริยาเป็น 1:1 หากไม่ใช่ 1:1 ต้องคำนึงถึงจำนวน H⁺/OH⁻ หรือสัมประสิทธิ์จากสมการที่ดุลแล้ว</div>
+<h3>จุดสมมูล (Equivalence point)</h3>
+<p>เป็นจุดที่กรดและเบสทำปฏิกิริยากันพอดีตามอัตราส่วนในสมการที่ดุลแล้ว สำหรับกรดแก่กับเบสแก่ที่ 25 °C จุดสมมูลมี pH ประมาณ 7 แต่กรณีกรดอ่อนหรือเบสอ่อน ค่า pH ที่จุดสมมูลอาจไม่เท่ากับ 7</p>
+<h3>ร้อยละความคลาดเคลื่อน</h3>
+<span class="eq">ร้อยละความคลาดเคลื่อน = |ค่าที่วัดได้ − ค่าจริง| / |ค่าจริง| × 100</span>
+<p>ใช้เปรียบเทียบผลการทดลองกับค่าจริงหรือค่าอ้างอิง ยิ่งค่าน้อย ผลการวัดยิ่งใกล้เคียงค่าอ้างอิง</p>
+</section>
+
+<section class="section" id="indicator"><h2>12. อินดิเคเตอร์กรด–เบสและการเลือกใช้</h2><p>อินดิเคเตอร์เป็นกรดหรือเบสอ่อนที่รูปแบบสองชนิดมีสีต่างกัน จึงเปลี่ยนสีในช่วง pH เฉพาะ</p><table><tr><th>อินดิเคเตอร์</th><th>ช่วง pH โดยประมาณ</th><th>สีกรด → สีเบส</th></tr><tr><td>เมทิลออเรนจ์</td><td>3.1–4.4</td><td>แดง → เหลือง</td></tr><tr><td>เมทิลเรด</td><td>4.4–6.2</td><td>แดง → เหลือง</td></tr><tr><td>โบรโมไทมอลบลู</td><td>6.0–7.6</td><td>เหลือง → น้ำเงิน</td></tr><tr><td>ฟีนอล์ฟทาลีน</td><td>8.2–10.0</td><td>ไม่มีสี → ชมพู</td></tr></table><p>เลือกอินดิเคเตอร์ที่ช่วงเปลี่ยนสีอยู่ในช่วง pH ที่เปลี่ยนแปลงอย่างรวดเร็วใกล้จุดสมมูลของการไทเทรตนั้น</p></section>
+
+<section class="section" id="buffer"><h2>13. สารละลายบัฟเฟอร์ (Buffer solution)</h2><p>สารละลายที่ช่วยต้านทานการเปลี่ยนแปลง pH เมื่อเติมกรดหรือเบสปริมาณเล็กน้อย และเมื่อเจือจางในระดับที่เหมาะสม</p><div class="grid"><div class="tile"><strong>บัฟเฟอร์กรด</strong><p>กรดอ่อน + เกลือที่มีเบสคู่กรดของกรดนั้น</p><p>ตัวอย่าง CH₃COOH / CH₃COONa</p></div><div class="tile"><strong>บัฟเฟอร์เบส</strong><p>เบสอ่อน + เกลือที่มีกรดคู่เบสของเบสนั้น</p><p>ตัวอย่าง NH₃ / NH₄Cl</p></div></div><h3>หลักการทำงาน</h3><ul><li>เมื่อเติม H⁺ ส่วนเบสคู่กรดจะช่วยรับ H⁺</li><li>เมื่อเติม OH⁻ ส่วนกรดอ่อนจะช่วยทำปฏิกิริยากับ OH⁻</li></ul><span class="eq">บัฟเฟอร์กรด: pH = pKa + log([A⁻]/[HA])</span><span class="eq">บัฟเฟอร์เบส: pOH = pKb + log([B]/[BH⁺])</span><p class="muted">จำไว้: บัฟเฟอร์กรดใช้ [เบสคู่กรด]/[กรด] ส่วนบัฟเฟอร์เบสในสูตร pOH ใช้ [เบส]/[กรดคู่เบส]</p><p>สมการเหล่านี้เป็นรูปสมการเฮนเดอร์สัน–แฮสเซลบัลช์ (Henderson–Hasselbalch equation) ใช้กับบัฟเฟอร์ที่เหมาะสม โดยมักใช้ความเข้มข้นหลังผสมหรืออัตราส่วนโมลที่สอดคล้องกัน</p></section>
+
+<section class="section" id="prepare"><h2>14. การเตรียมสารละลายบัฟเฟอร์</h2><ol><li>กำหนดค่า pH เป้าหมายและเลือกคู่กรด–เบสที่มี pKa ใกล้ค่า pH เป้าหมาย (หรือ pKb ใกล้ pOH เป้าหมาย)</li><li>เลือกส่วนประกอบคู่กัน เช่น CH₃COOH/CH₃COONa</li><li>คำนวณอัตราส่วน [A⁻]/[HA] จากสมการบัฟเฟอร์</li><li>เตรียมสารละลายตามปริมาณที่คำนวณ ผสมและปรับปริมาตร</li><li>ตรวจวัด pH และปรับอย่างระมัดระวังตามหลักปฏิบัติในห้องทดลอง</li></ol><div class="note warning">บัฟเฟอร์มีความสามารถในการต้านการเปลี่ยน pH จำกัด หากเติมกรดหรือเบสมากเกินไป องค์ประกอบตัวใดตัวหนึ่งจะถูกใช้ไปจนหมดและ pH จะเปลี่ยนมาก</div></section>
+
+<section class="section" id="apply"><h2>15. การประยุกต์ใช้ความรู้กรด–เบส</h2><ul><li><b>สิ่งมีชีวิต:</b> ระบบบัฟเฟอร์ช่วยรักษา pH ของของเหลวในร่างกายให้อยู่ในช่วงที่เหมาะสม</li><li><b>เกษตรกรรม:</b> ตรวจสอบและปรับ pH ของดินให้เหมาะกับพืช โดยพิจารณาชนิดดินและคำแนะนำทางเกษตร</li><li><b>สิ่งแวดล้อม:</b> ตรวจติดตาม pH ของแหล่งน้ำและผลกระทบจากฝนกรด</li><li><b>อุตสาหกรรมและอาหาร:</b> ควบคุม pH ในกระบวนการผลิตและคุณภาพผลิตภัณฑ์</li><li><b>ห้องปฏิบัติการ:</b> ใช้การไทเทรตวิเคราะห์ความเข้มข้นของสาร</li></ul></section>
+
+<section class="formula" id="formula"><h2>ชีตสูตรรวมก่อนสอบ</h2><span class="eq">Ka = [H₃O⁺][A⁻]/[HA]</span><span class="eq">Kb = [BH⁺][OH⁻]/[B]</span><span class="eq">Ka × Kb = Kw</span><span class="eq">Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ ที่ 25 °C</span><span class="eq">pH = −log[H₃O⁺]   |   pOH = −log[OH⁻]</span><span class="eq">pH + pOH = 14.00 ที่ 25 °C</span><span class="eq">[H₃O⁺] = 10⁻ᵖᴴ   |   [OH⁻] = 10⁻ᵖᴼᴴ</span><span class="eq">% แตกตัว = (ปริมาณที่แตกตัว / ปริมาณเริ่มต้น) × 100</span><span class="eq">n = MV   |   เทียบโมลตามสัมประสิทธิ์สมการที่ดุลแล้ว</span><span class="eq">pH บัฟเฟอร์กรด = pKa + log([A⁻]/[HA])</span><span class="eq">pOH บัฟเฟอร์เบส = pKb + log([BH⁺]/[B])</span></section>
+
+<section class="quiz" id="check"><h2>เช็กความเข้าใจ</h2><details><summary>1) กรดแก่ต่างจากกรดเข้มข้นอย่างไร?</summary><p>กรดแก่แตกตัวได้เกือบสมบูรณ์ ส่วนกรดเข้มข้นหมายถึงมีปริมาณตัวถูกละลายต่อปริมาตรสารละลายมาก เป็นคนละแนวคิด</p></details><details><summary>2) คู่กรด–เบสต้องต่างกันกี่โปรตอน?</summary><p>ต่างกัน 1 โปรตอน (H⁺)</p></details><details><summary>3) ที่ 25 °C ถ้า pH = 5 ค่า pOH เท่าใด?</summary><p>pOH = 14 − 5 = 9</p></details><details><summary>4) จุดสมมูลของการไทเทรตต้องมี pH เท่ากับ 7 เสมอหรือไม่?</summary><p>ไม่เสมอ ขึ้นกับความแรงของกรดและเบส รวมถึงปฏิกิริยาไฮโดรลิซิสของเกลือที่เกิดขึ้น</p></details><details><summary>5) บัฟเฟอร์ประกอบด้วยอะไร?</summary><p>โดยทั่วไปเป็นกรดอ่อนกับเบสคู่กรดของมัน หรือเบสอ่อนกับกรดคู่เบสของมัน</p></details><button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button></section>
+
+<section class="section" id="sources"><h2>แหล่งอ้างอิงและอ่านเพิ่มเติม</h2><p>จัดลำดับหัวข้อตามบทที่ 10 เรื่องกรด–เบส ในหนังสือเรียนรายวิชาเพิ่มเติมวิทยาศาสตร์และเทคโนโลยี เคมี ม.5 เล่ม 4 ของ สสวท. และโครงการสอนออนไลน์ Project 14</p><ul><li><a href="https://proj14.ipst.ac.th/m4-6-chem/m5-chem-book4/" target="_blank" rel="noopener">สสวท. Project 14: หนังสือเรียนเคมี ม.5 เล่ม 4 — บทที่ 10 กรด–เบส</a></li><li><a href="https://www.ipst.ac.th/" target="_blank" rel="noopener">สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.)</a></li></ul><p class="muted">หมายเหตุ: ค่าคงที่และช่วงสีของอินดิเคเตอร์อาจขึ้นกับอุณหภูมิและแหล่งข้อมูล ตารางนี้ใช้ค่าโดยประมาณเพื่อการเรียนระดับมัธยมปลาย ควรยึดค่าที่ครูหรือหนังสือเรียนกำหนดเมื่อทำโจทย์</p></section>
+
+<section class="interactive-lab" id="lab-ph">
+  <div class="lab-heading"><span class="lab-kicker">INTERACTIVE LAB 01</span><span class="lab-icon">◉</span></div>
+  <h2>ทดลองปรับค่า pH</h2>
+  <p class="muted">เลื่อนแถบเพื่อเปลี่ยนค่า pH แล้วสังเกตสีและสมบัติของสารละลายจำลอง</p>
+  <div class="ph-layout">
+    <div class="ph-readout glass-panel">
+      <div class="ph-orb" id="phOrb"><span id="phValue">7.0</span><small>pH</small></div>
+      <strong id="phState">เป็นกลาง</strong>
+      <span class="muted" id="phDesc">สารละลายเป็นกลางที่ 25 °C</span>
+      <div class="ph-strip" id="phStrip"></div>
+    </div>
+    <div class="ph-controls glass-panel">
+      <label for="phSlider">ปรับค่า pH <output id="phOutput">7.0</output></label>
+      <input id="phSlider" type="range" min="0" max="14" step="0.1" value="7">
+      <div class="range-labels"><span>0 · กรด</span><span>7 · กลาง</span><span>14 · เบส</span></div>
+      <div class="ph-facts">
+        <div><span>[H₃O⁺]</span><b id="hConc">1.0 × 10⁻⁷ M</b></div>
+        <div><span>[OH⁻]</span><b id="ohConc">1.0 × 10⁻⁷ M</b></div>
+        <div><span>pOH</span><b id="pohValue">7.0</b></div>
+      </div>
+      <p class="lab-footnote">แบบจำลองอ้างอิงที่ 25 °C โดยใช้ pH + pOH = 14.00</p>
+    </div>
+  </div>
+</section>
+
+<section class="interactive-lab" id="lab-dissociation">
+  <div class="lab-heading"><span class="lab-kicker">INTERACTIVE LAB 02</span><span class="lab-icon">✳</span></div>
+  <h2>จำลองการแตกตัวของกรด–เบส</h2>
+  <p class="muted">เปรียบเทียบการแตกตัวเกือบสมบูรณ์ของสารแก่ กับการแตกตัวเพียงบางส่วนของสารอ่อน</p>
+  <div class="diss-controls glass-panel">
+    <label for="substanceSelect">เลือกสารจำลอง</label>
+    <select id="substanceSelect">
+      <option value="hcl">HCl · กรดแก่</option>
+      <option value="acetic">CH₃COOH · กรดอ่อน</option>
+      <option value="naoh">NaOH · เบสแก่</option>
+      <option value="ammonia">NH₃ · เบสอ่อน</option>
+    </select>
+    <button id="replayDissociation" type="button">↻ เล่นการจำลองอีกครั้ง</button>
+  </div>
+  <div class="particle-stage glass-panel" id="particleStage" aria-label="ภาพจำลองอนุภาคการแตกตัว">
+    <div class="particle-caption" id="particleCaption">HCl → H⁺ + Cl⁻</div>
+    <div class="particle-field" id="particleField"></div>
+    <div class="particle-legend" id="particleLegend"><span><i class="dot acid-dot"></i> H⁺</span><span><i class="dot base-dot"></i> Cl⁻</span></div>
+  </div>
+  <div class="diss-summary glass-panel">
+    <strong id="dissTitle">HCl แตกตัวเกือบสมบูรณ์</strong>
+    <p id="dissText">กรดแก่เปลี่ยนเป็นไอออนในน้ำได้เกือบทั้งหมด จึงใช้ลูกศร →</p>
+  </div>
+  <p class="lab-footnote">ภาพอนุภาคเป็นแผนภาพเชิงแนวคิด ไม่ได้แสดงจำนวนอนุภาคหรือสัดส่วนตามมาตราส่วนจริง</p>
+</section>
+
+<section class="interactive-lab" id="lab-titration">
+  <div class="lab-heading"><span class="lab-kicker">INTERACTIVE LAB 03</span><span class="lab-icon">⌁</span></div>
+  <h2>กราฟการไทเทรตแบบ Interactive</h2>
+  <p class="muted">ปรับปริมาตรสารละลายมาตรฐานที่เติม แล้วดูตำแหน่งบนกราฟและค่า pH ที่เปลี่ยนไป</p>
+  <div class="titration-controls glass-panel">
+    <div class="control-field"><label for="titrationType">ชนิดการไทเทรต</label>
+      <select id="titrationType"><option value="strong">กรดแก่ + เบสแก่</option><option value="weak">กรดอ่อน + เบสแก่</option></select>
+    </div>
+    <div class="control-field"><label for="addedVolume">ปริมาตรเบสที่เติม <output id="volumeOutput">10.0 mL</output></label>
+      <input id="addedVolume" type="range" min="0" max="20" step="0.1" value="10">
+    </div>
+  </div>
+  <div class="chart-panel glass-panel">
+    <canvas id="titrationCanvas" height="310" aria-label="กราฟ pH เทียบกับปริมาตรเบสที่เติม"></canvas>
+    <div class="chart-legend"><span><i class="legend-line"></i> เส้นโค้งไทเทรต</span><span><i class="legend-point"></i> ตำแหน่งปัจจุบัน</span></div>
+  </div>
+  <div class="titration-readouts">
+    <div class="glass-panel"><span>ปริมาตรที่เติม</span><b id="currentVolume">10.0 mL</b></div>
+    <div class="glass-panel"><span>ค่า pH โดยประมาณ</span><b id="currentPH">7.00</b></div>
+    <div class="glass-panel"><span>สถานะ</span><b id="equivalenceState">จุดสมมูล</b></div>
+  </div>
+  <p class="lab-footnote">แบบจำลองที่ 25 °C: ใช้กรดตัวอย่าง 0.100 M ปริมาตร 10.0 mL และเบสไทเทรต 0.100 M ปริมาตร 0–20.0 mL; กรณีกรดอ่อนใช้ pKa = 4.76 โดยประมาณ กราฟมีไว้เพื่อการเรียนรู้</p>
+</section>
+
+</main></div>
+<footer>
+เว็บไซต์สรุปเพื่อการเรียนรู้ • เคมี ม.5 เรื่องกรด–เบส
+<div style="margin-top:12px;padding:14px 16px;background:#ffffff;border:1px solid #e6e2d8;border-radius:14px;color:#263746">
+<strong style="color:#17324d">ผู้จัดทำเว็บไซต์</strong><br>
+นายสุศิษฏิ์ อภิจิรวัฑฒ์<br>
+ชั้นมัธยมศึกษาปีที่ 5/7 เลขที่ 18<br>
+รหัสประจำตัว 17235
+</div>
+</footer>
+<script>
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('main section').forEach(s=>{s.style.display=(!q||s.innerText.toLowerCase().includes(q))?'':'none'})});
+
+// ทำเครื่องหมายหัวข้อที่กำลังอ่านในสารบัญ
+const sections=[...document.querySelectorAll('main section[id]')];
+const links=[...document.querySelectorAll('#nav a')];
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+   }
+  });
+ },{rootMargin:'-18% 0px -68% 0px'});
+ sections.forEach(section=>observer.observe(section));
+}
+links.forEach(link=>link.addEventListener('click',event=>{
+ const target=document.querySelector(link.getAttribute('href'));
+ if(target){
+  event.preventDefault();
+  target.classList.remove('section-reveal');
+  void target.offsetWidth;
+  target.classList.add('section-reveal');
+  target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  history.replaceState(null,'',link.getAttribute('href'));
+ }
+}));
+
+
+// Liquid-glass pointer response: cursor glow, subtle card tilt and touch ripples
+(()=>{
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const glow=document.createElement('div');glow.className='pointer-glow';document.body.appendChild(glow);
+ let pointerTimer;
+ const move=(x,y)=>{
+  document.documentElement.style.setProperty('--pointer-x',(x/window.innerWidth*100)+'%');
+  document.documentElement.style.setProperty('--pointer-y',(y/window.innerHeight*100)+'%');
+  glow.style.left=x+'px';glow.style.top=y+'px';glow.classList.add('visible');
+  clearTimeout(pointerTimer);pointerTimer=setTimeout(()=>glow.classList.remove('visible'),1100);
+ };
+ window.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'){move(e.clientX,e.clientY)}
+  const card=e.target.closest('.intro,.section,.mindmap,.formula,.note,.quiz');
+  if(card && e.pointerType==='mouse' && !reduced){
+   const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   card.style.setProperty('--shine-x',x+'px');card.style.setProperty('--shine-y',y+'px');
+   const rx=((y/r.height)-.5)*-2.2,ry=((x/r.width)-.5)*2.6;
+   card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+  }
+ });
+ window.addEventListener('pointerout',e=>{
+  const card=e.target.closest&&e.target.closest('.intro,.section,.mindmap,.formula,.note,.quiz');
+  if(card && !card.contains(e.relatedTarget))card.style.transform='';
+ });
+ const ripple=(el,x,y)=>{
+  if(!el||reduced)return;
+  const rect=el.getBoundingClientRect(),size=Math.max(rect.width,rect.height)*1.35;
+  const dot=document.createElement('span');dot.className='ripple';dot.style.width=dot.style.height=size+'px';
+  dot.style.left=(x-rect.left-size/2)+'px';dot.style.top=(y-rect.top-size/2)+'px';
+  const pos=getComputedStyle(el).position;if(pos==='static')el.style.position='relative';
+  el.style.overflow='hidden';el.appendChild(dot);dot.addEventListener('animationend',()=>dot.remove(),{once:true});
+ };
+ document.addEventListener('pointerdown',e=>{
+  const target=e.target.closest('button,a,summary,.tile,.branch,.chip');
+  if(target){ripple(target,e.clientX,e.clientY);target.classList.add('pressable');}
+  if(e.pointerType==='touch')move(e.clientX,e.clientY);
+ },{passive:true});
+ document.addEventListener('pointerup',e=>{
+  const target=e.target.closest('button,a,summary,.tile,.branch,.chip');
+  if(target)target.classList.remove('pressable');
+ },{passive:true});
+ // Restore card position after leaving and avoid sticky tilt on touch devices
+ window.addEventListener('blur',()=>document.querySelectorAll('.intro,.section,.mindmap,.formula,.note,.quiz').forEach(el=>el.style.transform=''));
+})();
+
+
+// ===== Version 3: robust theme + fully reactive chemistry labs =====
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const root=document.body;
+ const themeBtn=$('themeToggle');
+
+ // Theme control: do not allow a missing optional control to stop the simulators.
+ const savedTheme=(()=>{try{return localStorage.getItem('acidbase-theme')}catch(e){return null}})();
+ if(savedTheme==='dark')root.dataset.theme='dark';
+ const paintTheme=()=>{
+  if(!themeBtn)return;
+  const dark=root.dataset.theme==='dark';
+  themeBtn.innerHTML=dark?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';
+  themeBtn.setAttribute('aria-label',dark?'เปลี่ยนเป็น Light mode':'เปลี่ยนเป็น Dark mode');
+  themeBtn.setAttribute('aria-pressed',String(dark));
+ };
+ paintTheme();
+ if(themeBtn)themeBtn.addEventListener('click',()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.setItem('acidbase-theme',root.dataset.theme)}catch(e){}
+  paintTheme();
+  drawTitration();
+ });
+
+ // pH simulator
+ const slider=$('phSlider');
+ const supers='⁰¹²³⁴⁵⁶⁷⁸⁹';
+ const fmtSci=x=>{
+  if(!Number.isFinite(x)||x<=0)return '—';
+  const e=Math.floor(Math.log10(x));
+  const m=(x/Math.pow(10,e)).toFixed(1);
+  const exp=String(e).replace('-','⁻').replace(/\d/g,d=>supers[Number(d)]);
+  return `${m} × 10${exp} M`;
+ };
+ const colorForPH=p=>{
+  const hue=Math.max(0,Math.min(280,(14-p)*20));
+  return `linear-gradient(145deg,hsl(${hue} 78% 67%),hsl(${hue} 65% 43%))`;
+ };
+ function updatePH(){
+  if(!slider)return;
+  const p=Number(slider.value),poh=14-p,h=Math.pow(10,-p),oh=Math.pow(10,-poh);
+  $('phValue').textContent=p.toFixed(1);
+  $('phOutput').textContent=p.toFixed(1);
+  $('pohValue').textContent=poh.toFixed(1);
+  $('hConc').textContent=fmtSci(h);
+  $('ohConc').textContent=fmtSci(oh);
+  $('phOrb').style.background=colorForPH(p);
+  $('phOrb').style.transform=`scale(${1+Math.sin(p*Math.PI/14)*.035})`;
+  let state,desc;
+  if(p<7){state='เป็นกรด';desc='มี [H₃O⁺] มากกว่า [OH⁻]';}
+  else if(p>7){state='เป็นเบส';desc='มี [OH⁻] มากกว่า [H₃O⁺]';}
+  else{state='เป็นกลาง';desc='[H₃O⁺] เท่ากับ [OH⁻] ที่ 25 °C';}
+  $('phState').textContent=state;
+  $('phDesc').textContent=desc;
+ }
+ if(slider){slider.addEventListener('input',updatePH);slider.addEventListener('change',updatePH);updatePH();}
+
+ // Dissociation model: particles are regenerated on every selection and replay.
+ const configs={
+  hcl:{caption:'HCl + H₂O → H₃O⁺ + Cl⁻',title:'HCl แตกตัวเกือบสมบูรณ์',text:'กรดแก่เปลี่ยนเป็นไอออนในน้ำได้เกือบทั้งหมด จึงใช้ลูกศร →',items:[['H₃O⁺','acid'],['Cl⁻','base'],['H₃O⁺','acid'],['Cl⁻','base'],['H₃O⁺','acid'],['Cl⁻','base'],['H₃O⁺','acid'],['Cl⁻','base']]},
+  acetic:{caption:'CH₃COOH + H₂O ⇌ H₃O⁺ + CH₃COO⁻',title:'CH₃COOH แตกตัวเพียงบางส่วน',text:'กรดอ่อนมีทั้งโมเลกุลที่ยังไม่แตกตัวและไอออนอยู่ร่วมกันในสมดุล จึงใช้ลูกศร ⇌',items:[['CH₃COOH','neutral'],['CH₃COOH','neutral'],['H₃O⁺','acid'],['CH₃COO⁻','base'],['CH₃COOH','neutral'],['CH₃COOH','neutral'],['CH₃COOH','neutral'],['CH₃COOH','neutral']]},
+  naoh:{caption:'NaOH → Na⁺ + OH⁻',title:'NaOH แตกตัวเกือบสมบูรณ์',text:'เบสแก่ที่ละลายน้ำแตกตัวเป็น Na⁺ และ OH⁻ ได้เกือบทั้งหมด',items:[['Na⁺','neutral'],['OH⁻','base'],['Na⁺','neutral'],['OH⁻','base'],['Na⁺','neutral'],['OH⁻','base'],['Na⁺','neutral'],['OH⁻','base']]},
+  ammonia:{caption:'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻',title:'NH₃ ทำปฏิกิริยากับน้ำเพียงบางส่วน',text:'แอมโมเนียเป็นเบสอ่อน รับโปรตอนจากน้ำ เกิด NH₄⁺ และ OH⁻ บางส่วนในสมดุล',items:[['NH₃','neutral'],['NH₃','neutral'],['NH₄⁺','acid'],['OH⁻','base'],['NH₃','neutral'],['NH₃','neutral'],['NH₃','neutral'],['NH₃','neutral']]}
+ };
+ const select=$('substanceSelect'),field=$('particleField');
+ function renderParticles(replay=false){
+  if(!select||!field)return;
+  const c=configs[select.value]||configs.hcl;
+  $('particleCaption').textContent=c.caption;
+  $('dissTitle').textContent=c.title;
+  $('dissText').textContent=c.text;
+  field.replaceChildren();
+  c.items.forEach((it,i)=>{
+   const el=document.createElement('span');
+   el.className='particle '+it[1];
+   el.textContent=it[0];
+   el.style.left=(8+(i%4)*23)+'%';
+   el.style.top=(12+Math.floor(i/4)*52)+'px';
+   el.style.animationDelay=(i*.13)+'s';
+   if(replay){el.style.opacity='0';el.style.transform='scale(.55)';}
+   field.appendChild(el);
+   if(replay){
+    requestAnimationFrame(()=>{el.style.transition='opacity .45s ease,transform .45s ease';el.style.opacity='1';el.style.transform='scale(1)';});
+   }
+  });
+ }
+ if(select){select.addEventListener('change',()=>renderParticles(true));renderParticles(true);}
+ const replayBtn=$('replayDissociation');
+ if(replayBtn)replayBtn.addEventListener('click',()=>renderParticles(true));
+
+ // Titration model: 10.0 mL 0.100 M acid, titrated with 0.100 M NaOH.
+ const canvas=$('titrationCanvas'),vol=$('addedVolume'),type=$('titrationType');
+ let ctx=canvas?canvas.getContext('2d'):null;
+ function pHAt(v,kind){
+  const nAcid=.001;                 // mol
+  const nBase=.1*v/1000;            // mol
+  const total=(10+v)/1000;          // L
+  const excess=nBase-nAcid;
+  if(kind==='strong'){
+   if(Math.abs(excess)<1e-12)return 7;
+   return excess<0?-Math.log10((-excess)/total):14+Math.log10(excess/total);
+  }
+  // Weak monoprotic acid: solve charge balance exactly for [H+].
+  // [H+] + [Na+] = Kw/[H+] + Ctotal*Ka/(Ka+[H+])
+  const Ka=1.74e-5, Kw=1e-14;
+  const Ctotal=nAcid/total, sodium=nBase/total;
+  const f=H=>H+sodium-Kw/H-(Ctotal*Ka/(Ka+H));
+  let lo=1e-14,hi=1;
+  for(let i=0;i<100;i++){
+   const mid=Math.sqrt(lo*hi);
+   if(f(mid)>0)hi=mid;else lo=mid;
+  }
+  return -Math.log10(Math.sqrt(lo*hi));
+ }
+ function drawTitration(){
+  if(!canvas||!ctx||!vol||!type)return;
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=Math.max(280,rect.width||canvas.parentElement.clientWidth||280),h=310;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const L=46,R=16,T=18,B=42,pw=w-L-R,ph=h-T-B;
+  const X=v=>L+v/20*pw,Y=p=>T+(14-p)/14*ph;
+  const styles=getComputedStyle(root);
+  const muted=styles.getPropertyValue('--muted').trim()||'#617386';
+  const line=styles.getPropertyValue('--line').trim()||'#d5e0e5';
+  ctx.clearRect(0,0,w,h);
+  ctx.font='12px system-ui,-apple-system,sans-serif';
+  ctx.lineWidth=1;
+  for(let p=0;p<=14;p+=2){
+   const y=Y(p);ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
+   ctx.fillStyle=muted;ctx.textAlign='right';ctx.fillText(String(p),L-9,y+4);
+  }
+  for(let v=0;v<=20;v+=5){
+   const x=X(v);ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,h-B);ctx.stroke();
+   ctx.fillStyle=muted;ctx.textAlign='center';ctx.fillText(String(v),x,h-19);
+  }
+  ctx.fillStyle=muted;ctx.textAlign='center';ctx.fillText('ปริมาตร NaOH ที่เติม (mL)',L+pw/2,h-3);
+  ctx.save();ctx.translate(13,T+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('pH',0,0);ctx.restore();
+
+  const kind=type.value;
+  ctx.beginPath();
+  for(let i=0;i<=500;i++){
+   const v=i/25,p=Math.max(0,Math.min(14,pHAt(v,kind)));
+   const x=X(v),y=Y(p);
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle='#35a7b9';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();
+
+  const now=Number(vol.value),p=pHAt(now,kind),cx=X(now),cy=Y(p);
+  ctx.setLineDash([5,4]);ctx.strokeStyle='#ed946f';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx,T);ctx.lineTo(cx,h-B);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(cx,cy,6,0,Math.PI*2);ctx.fillStyle='#ed946f';ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+
+  $('volumeOutput').textContent=now.toFixed(1)+' mL';
+  $('currentVolume').textContent=now.toFixed(1)+' mL';
+  $('currentPH').textContent=p.toFixed(2);
+  $('equivalenceState').textContent=Math.abs(now-10)<.051?'จุดสมมูล':now<10?'ก่อนจุดสมมูล':'หลังจุดสมมูล';
+ }
+ if(vol){vol.addEventListener('input',drawTitration);vol.addEventListener('change',drawTitration);}
+ if(type)type.addEventListener('change',drawTitration);
+ window.addEventListener('resize',drawTitration);
+ if('ResizeObserver' in window && canvas){
+  const ro=new ResizeObserver(()=>drawTitration());
+  ro.observe(canvas.parentElement);
+ }
+ // Repaint after fonts/layout and after the page becomes visible.
+ requestAnimationFrame(()=>requestAnimationFrame(drawTitration));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawTitration();});
+
+ // Glass highlights work with mouse and touch; no forced transforms on touch devices.
+ document.querySelectorAll('.interactive-lab').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect();
+   card.style.setProperty('--shine-x',(e.clientX-r.left)+'px');
+   card.style.setProperty('--shine-y',(e.clientY-r.top)+'px');
+  },{passive:true});
+ });
+})();
+
+</script>
+</body></html>
